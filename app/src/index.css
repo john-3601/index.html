@@ -1,0 +1,173 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 222 47% 10%;
+    --foreground: 210 40% 96%;
+    --card: 217 33% 17%;
+    --card-foreground: 210 40% 96%;
+    --popover: 217 33% 17%;
+    --popover-foreground: 210 40% 96%;
+    --primary: 45 65% 52%;
+    --primary-foreground: 222 47% 10%;
+    --secondary: 217 33% 17%;
+    --secondary-foreground: 210 40% 96%;
+    --muted: 217 33% 17%;
+    --muted-foreground: 215 20% 65%;
+    --accent: 45 65% 52%;
+    --accent-foreground: 222 47% 10%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 210 40% 96%;
+    --border: 215 20% 65% / 0.15;
+    --input: 215 20% 65% / 0.15;
+    --ring: 45 65% 52%;
+    --radius: 0.75rem;
+  }
+
+  body {
+    background-color: #0F172A;
+    color: #F1F5F9;
+    font-family: "Inter", "Noto Sans SC", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(212, 175, 55, 0.3) transparent;
+  }
+}
+
+@layer components {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .glass-panel {
+    background: rgba(30, 41, 59, 0.6);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(148, 163, 184, 0.1);
+  }
+
+  .gold-glow {
+    text-shadow: 0 0 20px rgba(212, 175, 55, 0.3), 0 0 40px rgba(212, 175, 55, 0.1);
+  }
+
+  .breathing {
+    animation: breathe 4s ease-in-out infinite;
+  }
+
+  .fade-enter {
+    animation: fadeIn 0.8s ease-out both;
+  }
+
+  .slide-up-enter {
+    animation: slideUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+}
+
+@layer utilities {
+  @keyframes breathe {
+    0%, 100% { opacity: 0.7; }
+    50% { opacity: 1; }
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes mandala-rotate {
+    from { transform: rotateX(0deg) rotateY(0deg) rotateZ(0deg); }
+    to { transform: rotateX(360deg) rotateY(360deg) rotateZ(360deg); }
+  }
+
+  @keyframes spectrum-rotate {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+  }
+}
+
+.mandala-section {
+  position: relative;
+  transform-style: preserve-3d;
+  perspective: 1000px;
+  height: 100vh;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1;
+  overflow: hidden;
+}
+
+.mandala-wrapper {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.mandala {
+  width: 100vmin;
+  height: 100vmin;
+  transform-style: preserve-3d;
+  transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) rotateZ(var(--rz, 0deg));
+  animation: mandala-rotate var(--t, 30s) var(--e, linear) infinite both;
+}
+
+.mandala figure {
+  border-radius: 50%;
+  animation: rotate var(--t) var(--e) infinite both;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  margin: 0;
+}
+
+.mandala-1 { background: conic-gradient(from 0deg at 50% 50%, hsl(222, 47%, 30%), hsl(222, 47%, 10%)); width: 100vmin; height: 100vmin; --t: 37s; --e: linear; }
+.mandala-2 { background: conic-gradient(from 18deg at 50% 50%, hsl(222, 47%, 40%), hsl(222, 47%, 10%)); width: 88vmin; height: 88vmin; --t: 36s; --e: ease; }
+.mandala-3 { background: conic-gradient(from 36deg at 50% 50%, hsl(222, 47%, 50%), hsl(222, 47%, 10%)); width: 76vmin; height: 76vmin; --t: 35s; --e: ease-in-out; }
+.mandala-4 { background: conic-gradient(from 54deg at 50% 50%, hsl(222, 47%, 60%), hsl(222, 47%, 10%)); width: 64vmin; height: 64vmin; --t: 34s; --e: ease-in; }
+.mandala-5 { background: conic-gradient(from 72deg at 50% 50%, hsl(222, 47%, 70%), hsl(222, 47%, 10%)); width: 52vmin; height: 52vmin; --t: 33s; --e: ease-out; }
+.mandala-6 { background: conic-gradient(from 90deg at 50% 50%, hsl(222, 47%, 80%), hsl(222, 47%, 10%)); width: 40vmin; height: 40vmin; --t: 32s; --e: cubic-bezier(0.25, 0.1, 0.25, 1); }
+.mandala-7 { background: conic-gradient(from 108deg at 50% 50%, hsl(222, 47%, 90%), hsl(222, 47%, 10%)); width: 28vmin; height: 28vmin; --t: 31s; --e: cubic-bezier(0.45, 0.05, 0.55, 0.95); }
+.mandala-8 { background: conic-gradient(from 126deg at 50% 50%, hsl(222, 47%, 100%), hsl(222, 47%, 10%)); width: 16vmin; height: 16vmin; --t: 30s; --e: cubic-bezier(0.37, 0, 0.63, 1); }
+.mandala-9 { background: conic-gradient(from 144deg at 50% 50%, hsl(222, 47%, 110%), hsl(222, 47%, 10%)); width: 10vmin; height: 10vmin; --t: 29s; --e: cubic-bezier(0.87, 0, 0.13, 1); }
+.mandala-10 { background: conic-gradient(from 162deg at 50% 50%, hsl(222, 47%, 120%), hsl(222, 47%, 10%)); width: 4vmin; height: 4vmin; --t: 28s; --e: cubic-bezier(0.16, 1, 0.3, 1); }
+
+.spectrum {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  opacity: 0;
+  pointer-events: none;
+  background: conic-gradient(from 0deg, #0f172a, #1e1b4b, #312e81, #4c1d95, #701a75, #881337, #9a3412, #854d0e, #3f6212, #14532d, #134e4a, #164e63, #0c4a6e, #082f49, #0f172a);
+  animation: spectrum-rotate 30s linear infinite;
+}
+
+.ripple-canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+}
